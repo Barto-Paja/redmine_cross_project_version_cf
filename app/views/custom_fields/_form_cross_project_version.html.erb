@@ -1,0 +1,13 @@
+<% setting = f.object.cross_project_version_field_setting || f.object.build_cross_project_version_field_setting %>
+
+<%= f.fields_for :cross_project_version_field_setting, setting do |cf| %>
+  <%# Dodaj ukryte pole id, jeśli rekord już istnieje %>
+  <%= cf.hidden_field :id if setting.persisted? %>
+
+  <%= cf.label :source_project_id, 'Source Project' %><br>
+  <%= cf.collection_select :source_project_id,
+                           Project.all.order(:name),
+                           :id,
+                           :name,
+                           include_blank: true %>
+<% end %>
